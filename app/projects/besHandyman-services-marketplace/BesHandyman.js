@@ -122,7 +122,7 @@ export default function BesHandyman() {
       </nav>
 
       {/* Hero Header */}
-      <SectionHeader title="besHandyman" highlight="Services Marketplace" />
+      <SectionHeader title="BesHandyman" highlight="Services Marketplace" />
 
       {/* Role & Status */}
       <div className="border-slate-300 border md:mx-20 my-6 p-8 colorBackground rounded-xl shadow-lg colorTextOpposite">
@@ -142,11 +142,11 @@ export default function BesHandyman() {
 
           <h2 className="text-3xl font-bold mb-4">💡 Project Overview</h2>
           <p className="text-lg opacity-90 max-w-4xl mx-auto leading-relaxed text-left md:text-center">
-            besHandyman is an on-demand home services marketplace — a TaskRabbit-style platform
-            connecting customers who need work done with vetted handyman professionals who can do
-            it. I am the sole technical architect and lead developer, owning the product end to end:
-            the two-sided data model, the payment and payout rails, the geolocation matching, the
-            notification layer, and the AWS infrastructure it all runs on.
+            BesHandyman is an on-demand home services marketplace connecting local homeowners with
+            vetted, independent handyman pros. I am the sole technical architect and lead developer,
+            owning the product end to end: the two-sided data model, the payment and payout rails,
+            the geolocation matching, the notification layer, and the AWS infrastructure it all
+            runs on.
           </p>
 
           <div className="flex flex-wrap justify-center gap-2 mt-8">
@@ -188,7 +188,7 @@ export default function BesHandyman() {
         <div className="mx-auto max-w-3xl text-center p-8 m-4 colorBackground colorTextOpposite rounded-2xl shadow-xl border-slate-300 border">
           <h4 className="text-2xl font-bold mb-4">🔒 Note on Code Availability</h4>
           <p className="text-base mb-6 opacity-90 leading-relaxed">
-            besHandyman is an active commercial build, so the source is maintained in a private
+            BesHandyman is an active commercial build, so the source is maintained in a private
             repository to protect the intellectual property and business logic.
           </p>
           <div className="bg-black/10 dark:bg-white/10 p-4 rounded-lg mb-6 border border-slate-400/20">
@@ -198,7 +198,7 @@ export default function BesHandyman() {
             </p>
           </div>
           <a
-            href="mailto:bvanvlymen.dev@gmail.com?subject=besHandyman%20Architecture%20Discussion"
+            href="mailto:bvanvlymen.dev@gmail.com?subject=BesHandyman%20Architecture%20Discussion"
             className="hoverSpotlight inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg transition-all shadow-md transform hover:scale-105"
           >
             Discuss the Architecture →

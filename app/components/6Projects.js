@@ -11,8 +11,8 @@ import useHandleScroll from '../hooks/HandleScroll';
 const projects = [
   {
     id: 2,
-    title: "besHandyman — Services Marketplace",
-    description: "Sole technical architect of a TaskRabbit-style on-demand home services marketplace. Two-sided platform with Stripe Connect direct charges and a 20% customer-facing service fee, MongoDB Atlas, Mapbox geolocation matching, Twilio SMS, JWT role-based auth, an admin console, and AWS ECS/SES infrastructure.",
+    title: "BesHandyman — Services Marketplace",
+    description: "Sole technical architect of an on-demand home services marketplace connecting local homeowners with vetted, independent handyman pros. Two-sided platform with Stripe Connect direct charges and a 20% customer-facing service fee, MongoDB Atlas, Mapbox geolocation matching, Twilio SMS, JWT role-based auth, an admin console, and AWS ECS/SES infrastructure.",
     image: "/images/beshandyman.png",
     url: "/projects/besHandyman-services-marketplace",
     status: "Build in progress",
