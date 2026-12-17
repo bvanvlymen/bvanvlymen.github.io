@@ -43,8 +43,10 @@ export const metadata = {
   ],
   authors: [{ name: 'Brian van Vlymen', url: 'https://van-vlymen.com' }],
   creator: 'Brian van Vlymen',
+  // './' resolves against each page's own path, so every page is its own
+  // canonical (a plain '/' made every page point at the homepage).
   alternates: {
-    canonical: '/',
+    canonical: './',
   },
   robots: {
     index: true,
@@ -56,7 +58,7 @@ export const metadata = {
   },
   openGraph: {
     type: 'website',
-    url: 'https://van-vlymen.com',
+    url: './',
     siteName: 'Brian van Vlymen',
     title: 'Brian van Vlymen · Senior Full-Stack Engineer · AWS Cloud Engineer',
     description:
