@@ -53,6 +53,8 @@ app/
 ├── robots.js      # Generates robots.txt
 ├── components/    # UI components
 └── projects/      # Project case-study pages
+design/
+└── beshandyman-card/  # Source for the BesHandyman card and link-preview images (not deployed)
 public/
 └── images/        # Static assets
 ```

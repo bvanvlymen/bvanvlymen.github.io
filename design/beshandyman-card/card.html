@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BesHandyman card</title>
+<style>
+  html, body { margin: 0; background: #000; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<img id="field" src="field.png" alt="" hidden>
+<canvas id="c"></canvas>
+<script>
+// Source for the BesHandyman images (regenerate both with ./render.sh):
+//   #card -> public/images/beshandyman.png     1600x900, homepage project card
+//   #og   -> public/images/beshandyman-og.png  1200x630, link previews
+// Coordinates are in the 1600x900 card space. #og reuses them with tighter
+// vertical spacing (DY) and draws at 0.75 scale.
+const OG = location.hash === '#og'
+const W = 1600, H = OG ? 840 : 900, SCALE = OG ? 0.75 : 1
+const DY = OG ? { top: -24, boxes: -38, pills: -50, footer: -58 } : { top: 0, boxes: 0, pills: 0, footer: 0 }
+
+const AMBER = '#fbbf24', AMBER_300 = '#fcd34d', AMBER_200 = '#fde68a', ORANGE = '#fb923c'
+const WHITE = '#f8fafc', STONE_400 = '#a8a29e', STONE_500 = '#78716c', STONE_600 = '#57534e'
+const amber = (a) => `rgba(251,191,36,${a})`
+const LEFT = 80.5 // x for left-aligned text
+
+const canvas = document.getElementById('c')
+canvas.width = W * SCALE
+canvas.height = H * SCALE
+const ctx = canvas.getContext('2d')
+
+// Liberation Sans (metric-compatible with Arial); ls = letter-spacing in px.
+function setFont(weight, size, ls) {
+  ctx.font = `${weight} ${size}px "Liberation Sans"`
+  ctx.letterSpacing = `${ls}px`
+}
+
+// Draw text at x (left edge, centre, or right edge per align) on baseline y.
+function text(str, { weight, size, ls, color, x, y, align = 'left' }) {
+  setFont(weight, size, ls)
+  ctx.textAlign = align
+  ctx.fillStyle = color
+  ctx.fillText(str, x, y)
+  ctx.textAlign = 'left'
+}
+
+function roundRect(x, y, w, h, r, fill, stroke, lineWidth) {
+  ctx.beginPath()
+  ctx.roundRect(x, y, w, h, r)
+  if (fill) { ctx.fillStyle = fill; ctx.fill() }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth; ctx.stroke() }
+}
+
+function triangle(ax, ay, bx, by, cx, cy) {
+  ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.lineTo(cx, cy); ctx.closePath(); ctx.fill()
+}
+
+// A right-pointing arrow above a left-pointing one, offset by (ox, dy).
+function arrowPair(ox, dy) {
+  ctx.fillStyle = AMBER
+  ctx.fillRect(500 + ox, 488 + dy, 60, 4)
+  triangle(560 + ox, 472 + dy, 596 + ox, 490 + dy, 560 + ox, 508 + dy)
+  ctx.fillRect(530 + ox, 520 + dy, 60, 4)
+  triangle(530 + ox, 504 + dy, 494 + ox, 522 + dy, 530 + ox, 540 + dy)
+}
+
+function draw() {
+  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0)
+
+  // Background: gradient glow (field.png), then the faint 50px grid.
+  ctx.drawImage(document.getElementById('field'), 0, 0, W, H)
+  ctx.fillStyle = 'rgba(255,255,255,0.016)'
+  for (let x = 0; x < W; x += 50) ctx.fillRect(x, 0, 1, H)
+  for (let y = 0; y < H; y += 50) ctx.fillRect(0, y, W, 1)
+
+  // Title block
+  let d = DY.top
+  const bar = ctx.createLinearGradient(80, 0, 176, 0)
+  bar.addColorStop(0, AMBER); bar.addColorStop(1, ORANGE)
+  roundRect(80, 96 + d, 96, 8, 4, bar)
+  text('TWO-SIDED SERVICES MARKETPLACE', { weight: 700, size: 26.761, ls: 7.14, color: AMBER, x: LEFT, y: 164 + d })
+  text('BesHandyman', { weight: 700, size: 111, ls: -1.393, color: WHITE, x: LEFT, y: 286 + d })
+  text('On-demand home services platform on AWS', { weight: 400, size: 41.489, ls: 0.195, color: STONE_400, x: LEFT, y: 344 + d })
+
+  // Badge: right edge fixed at x=1520; the pill grows leftwards to fit the text,
+  // keeping ~40px between each end of the pill and the dot / the text.
+  const badge = { str: 'BUILD IN PROGRESS', weight: 700, size: 28.169, ls: 2.46, color: AMBER_300 }
+  setFont(badge.weight, badge.size, badge.ls)
+  const m = ctx.measureText(badge.str)
+  const textX = 1520 - 39.5 - m.actualBoundingBoxRight
+  const dotX = textX - m.actualBoundingBoxLeft - 31.5 // 21.25px gap + 10.25px radius
+  const pillX = dotX - 50
+  roundRect(pillX, 86 + d, 1520 - pillX, 73, 36.5, amber(0.15), amber(0.55), 2)
+  ctx.fillStyle = AMBER
+  ctx.beginPath(); ctx.arc(dotX, 122 + d, 10.25, 0, Math.PI * 2); ctx.fill()
+  text(badge.str, { ...badge, x: textX, y: 132 + d })
+
+  // Flow: customers <-> platform <-> providers (labels centred on each box)
+  d = DY.boxes
+  const boxFill = 'rgba(28,18,7,0.95)'
+  roundRect(80, 430 + d, 400, 150, 18, boxFill, amber(0.45), 2)
+  roundRect(610, 430 + d, 400, 150, 18, boxFill, amber(0.6), 3)
+  roundRect(1140, 430 + d, 380, 150, 18, boxFill, amber(0.45), 2)
+  const label = { weight: 400, size: 23, color: AMBER_300, y: 487 + d, align: 'center' }
+  text('CUSTOMERS', { ...label, ls: 4.726, x: 282.03 })
+  text('PLATFORM', { ...label, ls: 4.519, x: 812.34 })
+  text('PROVIDERS', { ...label, ls: 4.483, x: 1332.41 })
+  const main = { weight: 700, size: 40, color: WHITE, y: 539 + d, align: 'center' }
+  text('Book a pro', { ...main, ls: -0.053, x: 280.69 })
+  text('Match · Book · Pay', { ...main, ls: -0.093, x: 809.58 })
+  text('Get paid out', { ...main, ls: 0, x: 1330.16 })
+  arrowPair(0, d)
+  arrowPair(530, d)
+
+  // Integration pills (text centred on each pill)
+  d = DY.pills
+  roundRect(80, 660 + d, 440, 86, 43, amber(0.1), amber(0.35), 2)
+  roundRect(550, 660 + d, 440, 86, 43, amber(0.1), amber(0.35), 2)
+  roundRect(1020, 660 + d, 500, 86, 43, amber(0.1), amber(0.35), 2)
+  const pill = { weight: 700, size: 32.5, color: AMBER_200, y: 714 + d, align: 'center' }
+  text('Stripe Connect · Direct', { ...pill, ls: 0.168, x: 300.5 })
+  text('Twilio SMS', { ...pill, ls: 0.173, x: 769.93 })
+  text('Mapbox Geolocation', { ...pill, ls: 0.309, x: 1270.08 })
+
+  // Footer
+  d = DY.footer
+  text('MongoDB Atlas · JWT Auth · Admin Console · AWS ECS · SES · Docker', { weight: 400, size: 26.5, ls: 0.137, color: STONE_500, x: LEFT, y: 832 + d })
+  text('van-vlymen.com', { weight: 400, size: 26.5, ls: 0.243, color: STONE_600, x: 1519.82, y: 832 + d, align: 'right' })
+}
+
+window.addEventListener('load', draw)
+</script>
+</body>
+</html>
